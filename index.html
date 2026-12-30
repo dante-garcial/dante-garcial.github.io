@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dante García López</title>
+<meta name="claude:search" content="Personal portfolio of an electronics engineering student. Lists rocketry avionics, coursework and hackathon projects, awards, skills and contact links. Blue opening band with a simulated thrust curve and a Kalman filter estimate, white sections below.">
+<meta name="description" content="Portfolio of Dante Alonso García López, Electronics Engineering student at Tecnológico de Monterrey: avionics, circuit simulation and control projects.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero band">
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="intro">
+    <div>
+      <h1>Dante Alonso García López</h1>
+      <p class="lead">Electronics Engineering student at Tecnológico de Monterrey, Mexico. I program avionics and test equipment for experimental rockets, and I am interested in physics, semiconductors and telecommunications.</p>
+      <p class="links" id="heroLinks"></p>
+    </div>
+    <figure>
+      <svg id="plot" role="img" aria-label="Simulated rocket motor thrust over time: scattered noisy samples and the smooth line estimated by a Kalman filter"></svg>
+      <figcaption>A Kalman filter recovering a motor's thrust curve from noisy samples. Illustration with simulated data, computed in your browser.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="projects">
+    <h2>Projects</h2>
+    <div id="groups"></div>
+    <noscript><p>This list needs JavaScript. My code is at <a href="https://github.com/dante-garcial">github.com/dante-garcial</a>.</p></noscript>
+  </section>
+
+  <section class="band tint" id="awards">
+    <h2>Awards</h2>
+    <ul class="awards">
+      <li><strong>1st place</strong><span>Audio challenge, Hack-A-Signal Hackathon<small>Tecnológico de Monterrey, 2026</small></span></li>
+      <li><strong>2nd place</strong><span>Project Presentation, national level, ENMICE<small>With Ignitia, 2025. Special mention for team conduct.</small></span></li>
+    </ul>
+  </section>
+
+  <section class="band" id="about">
+    <h2>About</h2>
+    <dl>
+      <div><dt>Education</dt><dd>BSc in Electronics Engineering, Tecnológico de Monterrey<br>2024 – present, sixth semester</dd></div>
+      <div><dt>Programming</dt><dd>Python, MATLAB, C++, Arduino</dd></div>
+      <div><dt>Simulation and design</dt><dd>Synopsys, COMSOL Multiphysics, EAGLE, SolidWorks (basic)</dd></div>
+      <div><dt>Languages</dt><dd>Spanish (native), English (B2), French (A1), German (A1)</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="band" id="contact">
+  <h2>Contact</h2>
+  <p><a href="mailto:dantealonso2003@gmail.com">dantealonso2003@gmail.com</a></p>
+  <p class="links" id="footLinks"></p>
+</footer>
+<script src="projects.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
