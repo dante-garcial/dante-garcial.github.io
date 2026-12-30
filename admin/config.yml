@@ -1,0 +1,107 @@
+# Formularios del panel de administración (/admin/)
+backend:
+  name: github
+  repo: dante-garcial/dante-garcial.github.io
+  branch: main
+  auth_methods: [token]
+
+editor:
+  preview: false
+
+site_url: https://dante-garcial.github.io
+media_folder: uploads
+public_folder: /uploads
+
+# Las fotos se reducen y convierten a WebP al subirlas
+media_libraries:
+  default:
+    config:
+      max_file_size: 20000000
+      transformations:
+        raster_image: { format: webp, quality: 85, width: 1800 }
+
+collections:
+  - name: contenido
+    label: Contenido de la página
+    files:
+      - name: proyectos
+        label: Proyectos
+        file: data/projects.json
+        fields:
+          - name: projects
+            label: Proyectos
+            label_singular: Proyecto
+            widget: list
+            collapsed: true
+            summary: "{{title}}"
+            hint: Arrastra para cambiar el orden. Escribe los textos en inglés.
+            fields:
+              - { name: title, label: Título, widget: string }
+              - name: category
+                label: Sección
+                widget: select
+                options:
+                  - { label: Ignitia, value: "Experimental rocketry, Ignitia student group" }
+                  - { label: Carrera, value: "Coursework, Tecnológico de Monterrey" }
+                  - { label: Hackathons, value: Hackathons }
+                  - { label: Personales, value: Personal projects }
+              - { name: meta, label: Contexto y año, widget: string, required: false, hint: "Ejemplo: Team of 4, 2026" }
+              - { name: summary, label: Resumen, widget: text, hint: Qué problema resuelve y qué hace. }
+              - { name: role, label: Qué hiciste tú, widget: text, required: false }
+              - { name: result, label: Resultado, widget: text, required: false, hint: Un número o un resultado concreto. }
+              - { name: tools, label: Herramientas, widget: list, required: false, hint: Agrega una por renglón. }
+              - { name: details, label: Documentación, widget: text, required: false, hint: Explicación larga. Deja una línea en blanco entre párrafos. }
+              - name: gallery
+                label: Fotos y gráficas
+                label_singular: Imagen
+                widget: list
+                required: false
+                summary: "{{caption}}"
+                fields:
+                  - { name: image, label: Imagen, widget: image }
+                  - { name: caption, label: Descripción, widget: string }
+              - name: files
+                label: Documentos
+                label_singular: Documento
+                widget: list
+                required: false
+                summary: "{{text}}"
+                fields:
+                  - { name: text, label: Nombre visible, widget: string }
+                  - { name: url, label: Archivo, widget: file }
+              - name: links
+                label: Enlaces
+                label_singular: Enlace
+                widget: list
+                required: false
+                summary: "{{text}}"
+                fields:
+                  - { name: text, label: Nombre visible, widget: string }
+                  - { name: url, label: Dirección, widget: string, hint: Empieza con https:// }
+      - name: perfil
+        label: Perfil, premios y CV
+        file: data/profile.json
+        fields:
+          - { name: lead, label: Presentación, widget: text }
+          - { name: email, label: Correo, widget: string }
+          - { name: github, label: GitHub, widget: string, required: false }
+          - { name: linkedin, label: LinkedIn, widget: string, required: false }
+          - { name: cv, label: CV en PDF, widget: file, required: false, hint: Será público. Sube una versión sin teléfono. }
+          - name: awards
+            label: Premios
+            label_singular: Premio
+            widget: list
+            required: false
+            summary: "{{place}} {{title}}"
+            fields:
+              - { name: place, label: Lugar, widget: string }
+              - { name: title, label: Premio, widget: string }
+              - { name: note, label: Detalle, widget: string, required: false }
+          - name: about
+            label: Sobre mí
+            label_singular: Apartado
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: text, label: Texto, widget: text }

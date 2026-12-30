@@ -1,29 +1,59 @@
 {
+const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
-const link = (text, url) => { const a = el("a", text); a.href = url; return a; };
+const safe = url => /^(https?:|mailto:|\/(?!\/)|[\w-]+[/.])/i.test(url) && !/^(javascript|data|vbscript):/i.test(url);
+const link = (text, url) => { const a = el("a", text); if (safe(url)) a.href = url; return a; };
+const load = async name => { const r = await fetch(`data/${name}.json`, { cache: "no-cache" }); if (!r.ok) throw new Error(name); return r.json(); };
+const row = items => { const p = el("p", "", "links"); items.forEach(x => p.append(link(x.text, x.url))); return p; };
 
-/* Links */
-for (const id of ["heroLinks", "footLinks"])
-  for (const [text, url] of [["GitHub", PROFILE.github], ["LinkedIn", PROFILE.linkedin], ["CV (PDF)", PROFILE.cv]])
-    if (url) document.getElementById(id).append(link(text, url));
-
-/* Projects */
-for (const g of GROUPS) {
-  if (!g.projects.length) continue;
-  const box = el("div", "", "group");
-  box.append(el("h3", g.name));
-  for (const p of g.projects) {
-    const item = el("article", "", "project"), head = el("div"), body = el("div");
-    head.append(el("h4", p.title));
-    if (p.meta) head.append(el("small", p.meta));
-    for (const t of [p.summary, p.role, p.result]) if (t) body.append(el("p", t));
-    if (p.tools?.length) body.append(el("p", p.tools.join(", "), "tools"));
-    if (p.links?.length) { const l = el("p", "", "links"); p.links.forEach(x => l.append(link(x.text, x.url))); body.append(l); }
-    if (p.image) { const i = el("img"); i.src = p.image; i.alt = p.alt || p.title; i.loading = "lazy"; body.append(i); }
-    item.append(head, body); box.append(item);
+const showProfile = d => {
+  $("lead").textContent = d.lead;
+  for (const id of ["heroLinks", "footLinks"])
+    for (const [text, url] of [["GitHub", d.github], ["LinkedIn", d.linkedin], ["CV (PDF)", d.cv]]) if (url) $(id).append(link(text, url));
+  $("email").append(link(d.email, "mailto:" + d.email));
+  for (const a of d.awards || []) {
+    const li = el("li"), s = el("span", a.title);
+    if (a.note) s.append(el("small", a.note));
+    li.append(el("strong", a.place), s); $("awardList").append(li);
   }
-  document.getElementById("groups").append(box);
-}
+  if (!d.awards?.length) { $("awards").hidden = true; document.querySelector('nav a[href="#awards"]').hidden = true; }
+  for (const a of d.about || []) { const b = el("div"); b.append(el("dt", a.title), el("dd", a.text)); $("aboutList").append(b); }
+};
+
+const showProjects = d => {
+  const groups = new Map();                        // sections appear in the order of their first project
+  for (const p of d.projects || []) groups.set(p.category, [...(groups.get(p.category) || []), p]);
+  for (const [name, list] of groups) {
+    const box = el("div", "", "group"); box.append(el("h3", name));
+    for (const p of list) {
+      const item = el("article", "", "project"), head = el("div"), body = el("div");
+      head.append(el("h4", p.title)); if (p.meta) head.append(el("small", p.meta));
+      for (const t of [p.summary, p.role, p.result]) if (t) body.append(el("p", t));
+      if (p.tools?.length) body.append(el("p", p.tools.join(", "), "tools"));
+      const urls = [...(p.files || []), ...(p.links || [])].filter(x => x.url);
+      if (urls.length) body.append(row(urls));
+      const pics = (p.gallery || []).filter(g => g.image && safe(g.image));
+      if (pics.length) {
+        const g = el("div", "", "gallery");
+        for (const x of pics) {
+          const f = el("figure"), a = el("a"), i = el("img");
+          a.href = i.src = x.image; i.alt = x.caption || p.title; i.loading = "lazy"; a.append(i); f.append(a);
+          if (x.caption) f.append(el("figcaption", x.caption));
+          g.append(f);
+        }
+        body.append(g);
+      }
+      if (p.details) {
+        const more = el("details"); more.append(el("summary", "Read the documentation"));
+        p.details.split(/\n\s*\n/).forEach(t => more.append(el("p", t))); body.append(more);
+      }
+      item.append(head, body); box.append(item);
+    }
+    $("groups").append(box);
+  }
+};
+load("profile").then(showProfile).catch(console.error);
+load("projects").then(showProjects).catch(e => { console.error(e); $("groups").append(el("p", "The project list could not be loaded. Please reload the page.")); });
 
 /* Simulated motor burn (t in s, thrust in N) with repeatable Gaussian noise */
 let seed = 7;

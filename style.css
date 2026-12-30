@@ -29,11 +29,16 @@ nav a:hover{text-decoration:underline}
 .lead{font-size:18px;margin:20px 0 16px}
 figure{margin:0}
 #plot{display:block;width:100%;height:clamp(230px,32vw,360px)}
-figcaption{font-size:14px;color:#d3dcf6;margin-top:10px}
+figcaption{font-size:14px;margin-top:8px}
+.hero figcaption{color:#d3dcf6}
 
 .group+.group{margin-top:52px}
 .project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 48px;padding-block:24px;border-top:1px solid var(--line)}
-.project img{max-width:100%;height:auto;margin-top:16px;border-radius:4px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:20px;margin-top:16px}
+.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--tint);border-radius:4px}
+.gallery figcaption{color:var(--soft)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--link);padding-block:9px}
+.project p,dd{white-space:pre-line}
 .project p+p{margin-top:10px}
 .tools{color:var(--soft);font-size:15px}
 

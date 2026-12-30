@@ -1,0 +1,37 @@
+{
+  "lead": "Electronics Engineering student at Tecnológico de Monterrey, Mexico. I program avionics and test equipment for experimental rockets, and I am interested in physics, semiconductors and telecommunications.",
+  "email": "dantealonso2003@gmail.com",
+  "github": "https://github.com/dante-garcial",
+  "linkedin": "https://www.linkedin.com/in/dante-gl/",
+  "cv": "",
+  "awards": [
+    {
+      "place": "1st place",
+      "title": "Audio challenge, Hack-A-Signal Hackathon",
+      "note": "Tecnológico de Monterrey, 2026"
+    },
+    {
+      "place": "2nd place",
+      "title": "Project Presentation, national level, ENMICE",
+      "note": "With Ignitia, 2025. Special mention for team conduct."
+    }
+  ],
+  "about": [
+    {
+      "title": "Education",
+      "text": "BSc in Electronics Engineering, Tecnológico de Monterrey\n2024 – present, sixth semester"
+    },
+    {
+      "title": "Programming",
+      "text": "Python, MATLAB, C++, Arduino"
+    },
+    {
+      "title": "Simulation and design",
+      "text": "Synopsys, COMSOL Multiphysics, EAGLE, SolidWorks (basic)"
+    },
+    {
+      "title": "Languages",
+      "text": "Spanish (native), English (B2), French (A1), German (A1)"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "projects": [
+    {
+      "title": "Rocket motor test bench",
+      "category": "Experimental rocketry, Ignitia student group",
+      "meta": "Avionics team, 2025",
+      "summary": "A test bench to characterise experimental rocket motors, with a Kalman filter to clean up the measurements.",
+      "role": "I programmed the test bench.",
+      "result": "",
+      "tools": [
+        "Kalman filter"
+      ],
+      "details": "",
+      "gallery": [],
+      "files": [],
+      "links": []
+    },
+    {
+      "title": "First flight computer",
+      "category": "Experimental rocketry, Ignitia student group",
+      "meta": "Avionics team, 2025",
+      "summary": "Prototype of the group's first flight computer for its rockets.",
+      "role": "I worked on the circuit design, component selection and programming.",
+      "result": "",
+      "tools": [],
+      "details": "",
+      "gallery": [],
+      "files": [],
+      "links": []
+    },
+    {
+      "title": "Operational amplifier",
+      "category": "Coursework, Tecnológico de Monterrey",
+      "meta": "Simulation",
+      "summary": "Simulation of an operational amplifier in Synopsys software.",
+      "role": "",
+      "result": "",
+      "tools": [
+        "Synopsys"
+      ],
+      "details": "",
+      "gallery": [],
+      "files": [],
+      "links": []
+    },
+    {
+      "title": "Inductor model",
+      "category": "Coursework, Tecnológico de Monterrey",
+      "meta": "Simulation",
+      "summary": "Simulation of an inductor in COMSOL Multiphysics.",
+      "role": "",
+      "result": "",
+      "tools": [
+        "COMSOL Multiphysics"
+      ],
+      "details": "",
+      "gallery": [],
+      "files": [],
+      "links": []
+    },
+    {
+      "title": "DC motor speed control",
+      "category": "Coursework, Tecnológico de Monterrey",
+      "meta": "Control systems",
+      "summary": "Speed control for a DC motor.",
+      "role": "",
+      "result": "",
+      "tools": [],
+      "details": "",
+      "gallery": [],
+      "files": [],
+      "links": []
+    },
+    {
+      "title": "Power supply",
+      "category": "Coursework, Tecnológico de Monterrey",
+      "meta": "Power electronics",
+      "summary": "Development of a power supply.",
+      "role": "",
+      "result": "",
+      "tools": [],
+      "details": "",
+      "gallery": [],
+      "files": [],
+      "links": []
+    },
+    {
+      "title": "Brain signal prediction model",
+      "category": "Hackathons",
+      "meta": "Brain-Computer Interface Designers' Hackathon, 2025",
+      "summary": "Analysis of a dataset of SSVEP signals, the brain's response to flickering light, to build a prediction model.",
+      "role": "",
+      "result": "",
+      "tools": [
+        "Python"
+      ],
+      "details": "",
+      "gallery": [],
+      "files": [],
+      "links": []
+    }
+  ]
+}
